@@ -345,6 +345,20 @@ def train_rfdetr(
         grad_accum_steps=rfdetr_config["grad_accum_steps"],
         num_workers=training["workers"],
 
+        # Optimizer
+        lr=rfdetr_config["lr"],
+        lr_encoder=rfdetr_config["lr_encoder"],
+        weight_decay=rfdetr_config["weight_decay"],
+        optimizer=rfdetr_config["optimizer"],
+
+        # Learning rate schedule
+        lr_scheduler=rfdetr_config["lr_scheduler"],
+        lr_scheduler_kwargs=rfdetr_config["lr_scheduler_kwargs"],
+        warmup_epochs=rfdetr_config["warmup_epochs"],
+
+        # Mixed precision
+        amp_dtype=rfdetr_config["amp_dtype"],
+
         # Reproducibility
         seed=config["experiment"]["seed"],
 

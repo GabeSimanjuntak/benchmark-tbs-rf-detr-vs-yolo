@@ -1,0 +1,4 @@
+model,scenario,class,map50,map50_95,precision,recall,f1,confidence_threshold,iou_threshold
+yolo11n,lodo_1_pabrik,all,0.10031701130979657,0.02757660552350847,0.3125,0.01152073732718894,0.022222222222222223,0.25,0.5
+yolo11n,lodo_1_pabrik,Unripe,,,0.625,0.02304147465437788,0.044444444444444446,0.25,0.5
+yolo11n,lodo_1_pabrik,Ripe,,,0.0,0.0,0.0,0.25,0.5

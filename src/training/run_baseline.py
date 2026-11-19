@@ -416,8 +416,21 @@ def train_yolo(
         pretrained=training["pretrained"],
         amp=training["amp"],
 
+        # Disable default Albumentations transforms
+        augmentations=[],
+
         # Optimizer
-        optimizer="auto",
+        optimizer=training["yolo"]["optimizer"],
+        lr0=training["yolo"]["lr0"],
+        lrf=training["yolo"]["lrf"],
+        momentum=training["yolo"]["momentum"],
+        weight_decay=training["yolo"]["weight_decay"],
+
+        # Learning rate schedule
+        warmup_epochs=training["yolo"]["warmup_epochs"],
+        warmup_momentum=training["yolo"]["warmup_momentum"],
+        warmup_bias_lr=training["yolo"]["warmup_bias_lr"],
+        cos_lr=training["yolo"]["cos_lr"],
 
         # Validation
         val=True,

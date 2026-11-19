@@ -27,6 +27,15 @@ training:
   yolo:
     image_size: 512
     nbs: 16
+    optimizer: AdamW
+    lr0: 0.001667
+    lrf: 0.01
+    momentum: 0.937
+    weight_decay: 0.0005
+    warmup_epochs: 3.0
+    warmup_momentum: 0.8
+    warmup_bias_lr: 0.1
+    cos_lr: false
 
   rfdetr:
     resolutions:
@@ -34,7 +43,16 @@ training:
       small: 512
       medium: 576
     grad_accum_steps: 8
-    auto_batch_target_effective: 16
+    lr: 0.0001
+    lr_encoder: 0.00015
+    weight_decay: 0.0001
+    optimizer: adamw
+    lr_scheduler: step
+    lr_scheduler_kwargs:
+      lr_drop: 100
+      min_factor: 0.0
+    warmup_epochs: 0
+    amp_dtype: auto
 
   validation:
     enabled: true
