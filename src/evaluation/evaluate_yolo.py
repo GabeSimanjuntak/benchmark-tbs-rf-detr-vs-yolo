@@ -58,7 +58,7 @@ def evaluate_yolo(checkpoint, scenario, image_size=512):
 
 
 def save_results(metrics, model_name, scenario):
-    output_dir = Path("results/evaluation")
+    output_dir = Path("results/evaluation/diagnostic")
     output_dir.mkdir(parents=True, exist_ok=True)
 
     output_file = output_dir / f"{model_name}_{scenario}.csv"
@@ -70,6 +70,9 @@ def save_results(metrics, model_name, scenario):
             "class": "all",
             "map50": metrics["map50"],
             "map50_95": metrics["map50_95"],
+            "tp": metrics["tp"],
+            "fp": metrics["fp"],
+            "fn": metrics["fn"],
             "precision": metrics["precision"],
             "recall": metrics["recall"],
             "f1": metrics["f1"],
@@ -85,6 +88,9 @@ def save_results(metrics, model_name, scenario):
             "class": item["class"],
             "map50": "",
             "map50_95": "",
+            "tp": item["tp"],
+            "fp": item["fp"],
+            "fn": item["fn"],
             "precision": item["precision"],
             "recall": item["recall"],
             "f1": item["f1"],

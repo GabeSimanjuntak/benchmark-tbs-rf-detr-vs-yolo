@@ -1,0 +1,4 @@
+model,scenario,class,map50,map50_95,tp,fp,fn,precision,recall,f1,confidence_threshold,iou_threshold
+yolo11n,lodo_3_malaysia,all,0.7661096175076538,0.5626541349655476,55,30,14,0.6590909090909091,0.7858974358974359,0.7117021276595745,0.25,0.5
+yolo11n,lodo_3_malaysia,Unripe,,,21,9,9,0.7,0.7,0.7,0.25,0.5
+yolo11n,lodo_3_malaysia,Ripe,,,34,21,5,0.6181818181818182,0.8717948717948718,0.723404255319149,0.25,0.5

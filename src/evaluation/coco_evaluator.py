@@ -236,6 +236,7 @@ def evaluate_coco(
         iou_threshold=iou_threshold,
     )
 
+
     return {
         "map50": metrics["map"],
         "map50_95": metrics["class_map"][-1]["map@50:95"],
@@ -244,12 +245,14 @@ def evaluate_coco(
         "precision": fixed_metrics["precision"],
         "recall": fixed_metrics["recall"],
         "f1": fixed_metrics["f1"],
+        "tp": fixed_metrics["tp"],
+        "fp": fixed_metrics["fp"],
+        "fn": fixed_metrics["fn"],
         "confidence_threshold": confidence_threshold,
         "iou_threshold": iou_threshold,
         "per_class": metrics["class_map"],
         "per_class_fixed": fixed_metrics["per_class"],
     }
-
 
 def evaluate_fixed_threshold(
     coco_gt,
@@ -257,7 +260,7 @@ def evaluate_fixed_threshold(
     confidence_threshold=0.25,
     iou_threshold=0.5,
 ):
-    """Calculate per-class and macro Precision, Recall, and F1."""
+    """Calculate per-class and macro Precision, Recall, F1, TP, FP, FN."""
 
     from collections import defaultdict
 
@@ -291,6 +294,10 @@ def evaluate_fixed_threshold(
             pred_by_image_class[key].append(pred)
 
     per_class = []
+
+    total_tp = 0
+    total_fp = 0
+    total_fn = 0
 
     for category in coco_gt.dataset["categories"]:
         category_id = category["id"]
@@ -337,6 +344,10 @@ def evaluate_fixed_threshold(
             if precision + recall else 0.0
         )
 
+        total_tp += tp
+        total_fp += fp
+        total_fn += fn
+
         per_class.append({
             "class": category["name"],
             "tp": tp,
@@ -350,10 +361,11 @@ def evaluate_fixed_threshold(
     return {
         "confidence_threshold": confidence_threshold,
         "iou_threshold": iou_threshold,
+        "tp": total_tp,
+        "fp": total_fp,
+        "fn": total_fn,
         "precision": sum(x["precision"] for x in per_class) / len(per_class),
         "recall": sum(x["recall"] for x in per_class) / len(per_class),
         "f1": sum(x["f1"] for x in per_class) / len(per_class),
         "per_class": per_class,
     }
-
-

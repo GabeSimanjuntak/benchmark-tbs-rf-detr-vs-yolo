@@ -276,6 +276,8 @@ def train_rfdetr(
     scenario,
     config,
     pilot=False,
+    resume=False,
+    resume_checkpoint=None,
 ):
     training = config["training"]
     rfdetr_config = training["rfdetr"]
@@ -298,13 +300,32 @@ def train_rfdetr(
         pilot,
     )
 
-    # Never overwrite an existing experiment.
-    if output_dir.exists() and any(output_dir.iterdir()):
-        raise FileExistsError(
-            f"Output directory already contains files: {output_dir}"
-        )
+    # Resume from an explicitly selected checkpoint or default last.ckpt.
+    checkpoint_path = (
+        Path(resume_checkpoint)
+        if resume_checkpoint
+        else output_dir / "last.ckpt"
+    )
 
-    output_dir.mkdir(parents=True, exist_ok=True)
+    if resume:
+        if pilot:
+            raise ValueError(
+                "Resume is not allowed for pilot experiments."
+            )
+        if not checkpoint_path.is_file():
+            raise FileNotFoundError(
+                f"Resume checkpoint not found: {checkpoint_path}"
+            )
+        if not output_dir.is_dir() or not any(output_dir.iterdir()):
+            raise FileNotFoundError(
+                f"Existing experiment directory not found: {output_dir}"
+            )
+    else:
+        if output_dir.exists() and any(output_dir.iterdir()):
+            raise FileExistsError(
+                f"Output directory already contains files: {output_dir}"
+            )
+        output_dir.mkdir(parents=True, exist_ok=True)
 
     horizontal_flip = config["augmentation"]["horizontal_flip"]
 
@@ -384,6 +405,7 @@ def train_rfdetr(
         # Checkpoint
         checkpoint_interval=1 if pilot else 10,
         output_dir=str(output_dir),
+        resume=str(checkpoint_path) if resume else None,
 
         # Training behavior
         early_stopping=False,
@@ -459,7 +481,23 @@ def main():
         action="store_true",
     )
 
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume an interrupted RF-DETR baseline.",
+    )
+
+    parser.add_argument(
+        "--resume-checkpoint",
+        type=str,
+        default=None,
+        help="Optional explicit checkpoint path for resume.",
+    )
+
     args = parser.parse_args()
+
+    if args.resume_checkpoint and not args.resume:
+        parser.error("--resume-checkpoint requires --resume")
 
     config = load_config()
 
@@ -483,7 +521,21 @@ def main():
         args.pilot,
     )
 
-    if output_dir.exists() and any(output_dir.iterdir()):
+    if args.resume:
+        if args.pilot:
+            raise ValueError(
+                "--resume is not allowed for pilot experiments."
+            )
+        checkpoint_path = (
+            Path(args.resume_checkpoint)
+            if args.resume_checkpoint
+            else output_dir / "last.ckpt"
+        )
+        if not checkpoint_path.is_file():
+            raise FileNotFoundError(
+                f"Resume checkpoint not found: {checkpoint_path}"
+            )
+    elif output_dir.exists() and any(output_dir.iterdir()):
         raise FileExistsError(
             f"Output directory already contains files: {output_dir}"
         )
@@ -509,6 +561,8 @@ def main():
         scenario=args.scenario,
         config=config,
         pilot=args.pilot,
+        resume=args.resume,
+        resume_checkpoint=args.resume_checkpoint,
     )
 
 

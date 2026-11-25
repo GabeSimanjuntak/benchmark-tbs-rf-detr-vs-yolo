@@ -1,0 +1,4 @@
+model,scenario,class,map50,map50_95,tp,fp,fn,precision,recall,f1,confidence_threshold,iou_threshold
+rfdetr_nano,lodo_3_malaysia,all,0.8606781752711501,0.7206142861616708,63,57,6,0.5175339366515836,0.9,0.6571689081376795,0.25,0.5
+rfdetr_nano,lodo_3_malaysia,Unripe,,,24,28,6,0.46153846153846156,0.8,0.5853658536585367,0.25,0.5
+rfdetr_nano,lodo_3_malaysia,Ripe,,,39,29,0,0.5735294117647058,1.0,0.7289719626168224,0.25,0.5
