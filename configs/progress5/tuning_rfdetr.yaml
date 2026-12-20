@@ -1,0 +1,75 @@
+experiment:
+  name: progress5_tuning
+  description: "RF-DETR Small hyperparameter tuning for cross-domain TBS detection"
+  seed: 42
+  deterministic: true
+
+dataset:
+  version: lodo_v2
+  root: datasets/experiments/v2
+  num_classes: 2
+  class_names:
+    - Unripe
+    - Ripe
+  scenarios:
+    - lodo_1_pabrik
+    - lodo_2_kalteng
+    - lodo_3_malaysia
+
+model:
+  name: small
+  resolution: 512
+
+training:
+  epochs: 100
+  batch_size: 2
+  effective_batch_size: 16
+  workers: 0
+  pretrained: true
+  amp: true
+  grad_accum_steps: 8
+  optimizer: adamw
+  lr_scheduler: step
+  lr_scheduler_kwargs:
+    lr_drop: 100
+    min_factor: 0.0
+  weight_decay: 0.0001
+  warmup_epochs: 0
+  amp_dtype: auto
+  checkpoint_interval: 10
+  eval_interval: 1
+  run_test: false
+  use_ema: true
+
+tuning:
+  metric: val/ema_mAP_50_95
+  variants:
+    - name: T0_baseline
+      lr: 0.0001
+      lr_encoder: 0.00015
+    - name: T1_lower_lr
+      lr: 0.00005
+      lr_encoder: 0.000075
+    - name: T2_higher_lr
+      lr: 0.0002
+      lr_encoder: 0.0003
+
+augmentation:
+  horizontal_flip:
+    enabled: true
+    probability: 0.5
+
+evaluation:
+  validation_only: true
+  metrics:
+    - precision
+    - recall
+    - f1
+    - map50
+    - map50_95
+
+reproducibility:
+  save_training_config: true
+  save_metrics_csv: true
+  save_best_checkpoint: true
+  save_last_checkpoint: true

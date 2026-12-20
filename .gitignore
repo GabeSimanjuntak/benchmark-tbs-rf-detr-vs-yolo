@@ -24,3 +24,10 @@ venv/
 # Experiment outputs
 runs/
 wandb/
+# Local experiment logs and backups
+logs/
+backups/
+*.bak
+*.bak_*
+*.backup
+*.backup_*

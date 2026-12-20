@@ -1,0 +1,4 @@
+comparison,fold,fold_label,left_experiment,right_experiment,delta_val_F1_pp,delta_val_mAP_50_pp,delta_val_mAP_50_95_pp,delta_val_mAP_75_pp,delta_val_mAR_pp,delta_val_precision_pp,delta_val_recall_pp
+A0 Complete - A1 NoOp (Albumentations),lodo_1_pabrik,LODO 1 - Pabrik,A0_complete,A1_without_horizontal_flip_albu,0.577801,-0.320923,0.117457,0.873786,2.895164,1.580971,-0.736248
+A0 Complete - A1 NoOp (Albumentations),lodo_2_kalteng,LODO 2 - Kalteng,A0_complete,A1_without_horizontal_flip_albu,-0.045329,-0.233638,-0.841713,-0.356406,-0.151449,-0.754362,0.667638
+A0 Complete - A1 NoOp (Albumentations),lodo_3_malaysia,LODO 3 - Malaysia,A0_complete,A1_without_horizontal_flip_albu,-0.178337,-0.435942,-0.056279,-0.750440,1.689976,-0.662994,0.565660

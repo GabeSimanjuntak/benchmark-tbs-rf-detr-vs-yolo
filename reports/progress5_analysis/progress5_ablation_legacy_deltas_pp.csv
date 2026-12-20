@@ -1,0 +1,4 @@
+comparison,fold,fold_label,left_experiment,right_experiment,delta_val_F1_pp,delta_val_mAP_50_pp,delta_val_mAP_50_95_pp,delta_val_mAP_75_pp,delta_val_mAR_pp,delta_val_precision_pp,delta_val_recall_pp
+A0 Complete - A1 Legacy (Torchvision),lodo_1_pabrik,LODO 1 - Pabrik,A0_complete,A1_without_horizontal_flip,1.222599,0.916231,1.464850,1.725483,0.142181,0.129497,1.298791
+A0 Complete - A1 Legacy (Torchvision),lodo_2_kalteng,LODO 2 - Kalteng,A0_complete,A1_without_horizontal_flip,-0.189584,0.014532,-0.139022,0.714314,0.032943,-0.095868,-0.289017
+A0 Complete - A1 Legacy (Torchvision),lodo_3_malaysia,LODO 3 - Malaysia,A0_complete,A1_without_horizontal_flip,-0.041914,-0.155896,0.113767,0.727063,1.295465,-1.117408,1.374364

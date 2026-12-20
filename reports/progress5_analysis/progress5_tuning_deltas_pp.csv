@@ -1,0 +1,7 @@
+comparison,fold,fold_label,left_experiment,right_experiment,delta_val_F1_pp,delta_val_mAP_50_pp,delta_val_mAP_50_95_pp,delta_val_mAP_75_pp,delta_val_mAR_pp,delta_val_precision_pp,delta_val_recall_pp
+T1 Lower LR - T0 Baseline,lodo_1_pabrik,LODO 1 - Pabrik,T1_lower_lr,T0_baseline,1.274621,0.731415,0.996763,3.000796,0.454313,0.160098,1.550049
+T1 Lower LR - T0 Baseline,lodo_2_kalteng,LODO 2 - Kalteng,T1_lower_lr,T0_baseline,-0.479335,0.017905,-0.507599,-0.643384,-0.094783,-0.559431,-0.398827
+T1 Lower LR - T0 Baseline,lodo_3_malaysia,LODO 3 - Malaysia,T1_lower_lr,T0_baseline,0.847715,-0.438386,-0.548542,-0.983506,-0.755459,-0.217915,1.685303
+T2 Higher LR - T0 Baseline,lodo_1_pabrik,LODO 1 - Pabrik,T2_higher_lr,T0_baseline,-2.785784,-2.557868,-2.124786,-0.776637,-1.028222,-2.728379,-1.801300
+T2 Higher LR - T0 Baseline,lodo_2_kalteng,LODO 2 - Kalteng,T2_higher_lr,T0_baseline,-0.492984,-0.471574,-0.826436,-0.954908,-0.374579,-0.295454,-0.687844
+T2 Higher LR - T0 Baseline,lodo_3_malaysia,LODO 3 - Malaysia,T2_higher_lr,T0_baseline,-3.310394,-0.672412,-0.928545,-0.796491,-0.330180,-0.364441,-4.517394
