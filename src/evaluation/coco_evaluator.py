@@ -239,6 +239,12 @@ def evaluate_coco(
 
     return {
         "map50": metrics["map"],
+        "map75": (
+            float(evaluator.stats[2])
+            if getattr(evaluator, "stats", None) is not None
+            and len(evaluator.stats) > 2
+            else None
+        ),
         "map50_95": metrics["class_map"][-1]["map@50:95"],
         "precision_best_f1": metrics["precision"],
         "recall_best_f1": metrics["recall"],

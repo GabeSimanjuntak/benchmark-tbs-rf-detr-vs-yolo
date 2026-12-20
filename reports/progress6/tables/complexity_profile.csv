@@ -1,0 +1,4 @@
+model,parameters,parameters_m,profile_device,macs,estimated_gflops_2x_macs,status
+rfdetr_small,31794546,31.794546,cpu,29810208864.0,59.620417728,success
+yolo11n,2605126,2.605126,cpu,2094837760.0,4.18967552,success
+yolov8n,3138246,3.138246,cpu,2800082944.0,5.600165888,success

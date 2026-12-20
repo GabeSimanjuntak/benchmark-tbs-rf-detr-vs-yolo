@@ -31,3 +31,5 @@ backups/
 *.bak_*
 *.backup
 *.backup_*
+results/progress6/
+logs_progress6*.txt
