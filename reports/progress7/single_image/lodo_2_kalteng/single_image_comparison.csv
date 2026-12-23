@@ -1,0 +1,5 @@
+model,model_label,fold,image,gt_count,prediction_count,tp,fp,fn,class_mismatch_pairs,precision,recall,f1,inference_ms_single_run,unripe_gt,unripe_tp,unripe_fp,unripe_fn,ripe_gt,ripe_tp,ripe_fp,ripe_fn
+rfdetr_small_baseline,RF-DETR Small (Baseline),lodo_2_kalteng,kalteng_demo_test.jpg,1,1,1,0,0,0,1.0,1.0,1.0,563.9019347727299,1,1,0,0,0,0,0,0
+rfdetr_progress5_a1,RF-DETR Small (No Horizontal Flip),lodo_2_kalteng,kalteng_demo_test.jpg,1,0,0,0,1,0,0.0,0.0,0.0,14.92743007838726,1,0,0,1,0,0,0,0
+yolo11n,YOLO11 Nano,lodo_2_kalteng,kalteng_demo_test.jpg,1,1,0,1,1,0,0.0,0.0,0.0,85.37658024579287,1,0,1,1,0,0,0,0
+yolov8n,YOLOv8 Nano,lodo_2_kalteng,kalteng_demo_test.jpg,1,0,0,0,1,0,0.0,0.0,0.0,39.00007996708155,1,0,0,1,0,0,0,0

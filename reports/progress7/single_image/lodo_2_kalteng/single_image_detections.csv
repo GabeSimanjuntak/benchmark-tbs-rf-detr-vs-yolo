@@ -1,0 +1,3 @@
+model,model_label,image,fold,prediction_no,class,confidence,x1,y1,x2,y2,status,matched_iou
+rfdetr_small_baseline,RF-DETR Small (Baseline),kalteng_demo_test.jpg,lodo_2_kalteng,1,Unripe,0.7526963949203491,11.554031372070312,0.2899932861328125,383.5440673828125,347.4833679199219,TP,0.958135669778972
+yolo11n,YOLO11 Nano,kalteng_demo_test.jpg,lodo_2_kalteng,1,Unripe,0.6525065302848816,169.71115112304688,0.0,380.0727844238281,302.383056640625,FP,
